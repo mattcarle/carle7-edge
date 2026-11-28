@@ -52,6 +52,17 @@ www.{$SITE_ADDRESS:localhost} {
 		reverse_proxy wordwang:80
 	}
 
+	# portfolio-tracker handles its own /portfolio-tracker/* static assets and
+	# /portfolio-tracker/api/* backend proxying internally (see its own frontend/Caddyfile) -
+	# forwarded here unmodified.
+	handle /portfolio-tracker {
+		redir * /portfolio-tracker/ 308
+	}
+
+	handle /portfolio-tracker/* {
+		reverse_proxy portfolio-tracker:80
+	}
+
 	# Falls through to the landing page for everything not claimed by an app above.
 	handle {
 		root * /srv
