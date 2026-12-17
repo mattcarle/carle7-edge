@@ -63,6 +63,16 @@ www.{$SITE_ADDRESS:localhost} {
 		reverse_proxy portfolio-tracker:80
 	}
 
+	# bp-monitor handles its own /bp-monitor/* static assets and /bp-monitor/api/* backend
+	# proxying internally (see its own frontend/Caddyfile) - forwarded here unmodified.
+	handle /bp-monitor {
+		redir * /bp-monitor/ 308
+	}
+
+	handle /bp-monitor/* {
+		reverse_proxy bp-monitor:80
+	}
+
 	# Falls through to the landing page for everything not claimed by an app above.
 	handle {
 		root * /srv
