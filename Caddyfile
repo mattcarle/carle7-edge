@@ -79,3 +79,16 @@ www.{$SITE_ADDRESS:localhost} {
 		file_server
 	}
 }
+
+# Shared identity provider (Keycloak, see the carle7-auth repo), on its own hostname: auth.<domain>
+# needs its own DNS record (a wildcard record also works) - Caddy gets it a separate certificate
+# automatically. The admin console and the master realm are NOT exposed: administer through an SSH
+# tunnel to the loopback-only port on the server (see carle7-auth's README).
+auth.{$SITE_ADDRESS:localhost} {
+	encode gzip
+
+	@admin path /admin /admin/* /realms/master /realms/master/*
+	respond @admin 404
+
+	reverse_proxy keycloak:8080
+}
