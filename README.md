@@ -28,6 +28,12 @@ prefixes.
    ```
 3. Bring up each app's own stack (see that app's own README/deployment scripts).
 
+## Local dev links
+
+`dev/index.html` is a development-only page linking to every app's localhost dev instance (app, Swagger UI,
+H2 console, ...) plus the dev IdP and Mailpit. Open the file directly in a browser. It lives outside `site/`
+on purpose: `site/` is what the proxy serves publicly, `dev/` never is.
+
 ## Adding a new app
 
 Once the app has its own repo, backend container, and a Caddy/static-file container that joins
@@ -37,6 +43,7 @@ pattern), add it here:
 1. In `Caddyfile`, add a `handle /<name>` (redirect to trailing slash) + `handle /<name>/*`
    (`reverse_proxy <name>:80`) pair, using that app's network alias.
 2. Add a link to `site/index.html`.
+   Also add it to `dev/index.html` (its local dev ports and any dev-only tooling links).
 3. `docker compose up -d` (no rebuild needed for the Caddyfile/site change - Caddy reloads from
    the bind-mounted files; `docker compose restart caddy` if it doesn't pick it up automatically).
 

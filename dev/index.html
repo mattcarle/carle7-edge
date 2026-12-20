@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>carle7 - local dev</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #0f1115; --card: #171a21; --border: #2a2e37;
+    --text: #e6e8eb; --text-dim: #9aa1ac; --accent: #6ea8fe;
+    --http: #8bd49c; --https: #6ea8fe;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 24px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; font-weight: 600; }
+  .lead { margin: 0 0 28px; color: var(--text-dim); font-size: 14px; }
+  .banner { margin: 0 0 24px; padding: 10px 14px; border: 1px solid #5a4a1a; border-radius: 8px;
+            background: #2a2410; color: #e8d48a; font-size: 13px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-dim);
+       margin: 28px 0 10px; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .card { border: 1px solid var(--border); border-radius: 10px; background: var(--card); padding: 14px 16px; }
+  .card h3 { margin: 0 0 2px; font-size: 16px; font-weight: 600; }
+  .ports { margin: 0 0 10px; font-size: 12px; color: var(--text-dim); }
+  .ports b { font-weight: 600; }
+  .tag { display: inline-block; padding: 0 6px; border-radius: 4px; font-size: 11px; border: 1px solid; }
+  .tag.http { color: var(--http); border-color: var(--http); }
+  .tag.https { color: var(--https); border-color: var(--https); }
+  .card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  .card li a { display: flex; justify-content: space-between; gap: 8px; padding: 5px 8px; margin: 0 -8px;
+               border-radius: 6px; color: var(--text); text-decoration: none; font-size: 14px; }
+  .card li a:hover { background: #20242d; color: var(--accent); }
+  .card li a small { color: var(--text-dim); font-size: 12px; align-self: center; text-align: right; }
+  .note { margin: 10px 0 0; font-size: 12px; color: var(--text-dim); }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+  footer { margin-top: 32px; font-size: 12px; color: var(--text-dim); }
+</style>
+</head>
+<body>
+<main>
+  <h1>carle7 - local dev</h1>
+  <p class="lead">Links to the localhost dev instances. Start each app with its <code>./dev-backend.sh</code> and <code>./dev-frontend.sh</code>.</p>
+  <div class="banner">Development only. This page is not under <code>site/</code>, so the edge proxy never serves it. Open the file directly.</div>
+
+  <h2>Apps</h2>
+  <div class="grid">
+
+    <section class="card">
+      <h3>Energy Tracker</h3>
+      <p class="ports">Backend <b>8080</b> <span class="tag http">http</span> · Vite <b>5173</b> <span class="tag http">http</span></p>
+      <ul>
+        <li><a href="http://localhost:5173/energytracker/">App <small>Vite :5173</small></a></li>
+        <li><a href="http://localhost:8080/swagger-ui.html">Swagger UI <small>:8080</small></a></li>
+        <li><a href="http://localhost:8080/v3/api-docs">OpenAPI JSON <small>:8080</small></a></li>
+        <li><a href="http://localhost:8080/h2-console">H2 console <small>:8080</small></a></li>
+      </ul>
+      <p class="note">H2 JDBC URL: <code>jdbc:h2:file:~/h2db/energytracker</code></p>
+    </section>
+
+    <section class="card">
+      <h3>WordWang</h3>
+      <p class="ports">Backend <b>8081</b> <span class="tag http">http</span> · Vite <b>5174</b> <span class="tag http">http</span></p>
+      <ul>
+        <li><a href="http://localhost:5174/wordwang/">App <small>Vite :5174</small></a></li>
+        <li><a href="http://localhost:8081/h2-console">H2 console <small>:8081</small></a></li>
+      </ul>
+      <p class="note">H2 JDBC URL: <code>jdbc:h2:file:./data/wordwang;AUTO_SERVER=TRUE</code> (relative to the wordwang folder, so use its absolute path)</p>
+    </section>
+
+    <section class="card">
+      <h3>BP Monitor</h3>
+      <p class="ports">Backend <b>8082</b> <span class="tag https">https</span> · Vite <b>5175</b> <span class="tag https">https</span></p>
+      <ul>
+        <li><a href="https://localhost:5175/bp-monitor/">App <small>Vite :5175</small></a></li>
+        <li><a href="https://localhost:8082/actuator/health">Health <small>:8082</small></a></li>
+        <li><a href="https://localhost:8082/h2-console">H2 console <small>:8082</small></a></li>
+      </ul>
+      <p class="note">H2 JDBC URL: <code>jdbc:h2:file:./data/bpmonitor</code> (relative to the bp-monitor folder), user <code>sa</code>, no password. The console is started by <code>dev-backend.sh</code> (<code>H2_CONSOLE=true</code>), local only, and shares the app's database file, so use it while the backend is running.</p>
+      <p class="note">Self-signed certificate: accept the browser warning once per port. No Swagger; mail goes to Mailpit. Log in with the dev IdP users (<code>alice@carle7.test</code>, password <code>dev-password-1</code>).</p>
+    </section>
+
+    <section class="card">
+      <h3>Portfolio Tracker</h3>
+      <p class="ports">Backend <b>8083</b> <span class="tag https">https</span> · Vite <b>5176</b> <span class="tag https">https</span></p>
+      <ul>
+        <li><a href="https://localhost:5176/portfolio-tracker/">App <small>Vite :5176</small></a></li>
+        <li><a href="https://localhost:8083/swagger-ui.html">Swagger UI <small>:8083</small></a></li>
+        <li><a href="https://localhost:8083/v3/api-docs">OpenAPI JSON <small>:8083</small></a></li>
+        <li><a href="https://localhost:8083/actuator/health">Health <small>:8083</small></a></li>
+      </ul>
+      <p class="note">Self-signed certificate: accept the browser warning once per port. Uses PostgreSQL on localhost:5432, so there is no H2 console.</p>
+    </section>
+
+  </div>
+
+  <h2>Dev services</h2>
+  <div class="grid">
+
+    <section class="card">
+      <h3>Dev IdP (Keycloak)</h3>
+      <p class="ports"><b>8180</b> <span class="tag http">http</span> · start with <code>bp-monitor/dev-idp.sh</code></p>
+      <ul>
+        <li><a href="http://localhost:8180/admin/">Admin console <small>admin / admin</small></a></li>
+        <li><a href="http://localhost:8180/realms/carle7/account/">Account page <small>realm carle7</small></a></li>
+        <li><a href="http://localhost:8180/realms/carle7/.well-known/openid-configuration">OIDC discovery <small>issuer</small></a></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h3>Mailpit</h3>
+      <p class="ports"><b>8025</b> <span class="tag http">http</span> · catches all dev email</p>
+      <ul>
+        <li><a href="http://localhost:8025/">Inbox <small>verification, reset, reminders</small></a></li>
+      </ul>
+    </section>
+
+  </div>
+
+  <footer>Ports are defined in each app's <code>dev-*.sh</code> and in <code>carle7-auth/tools/generate_realms.py</code> (the Keycloak redirect URIs).</footer>
+</main>
+</body>
+</html>
