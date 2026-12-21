@@ -52,10 +52,10 @@
       <h3>Energy Tracker</h3>
       <p class="ports">Backend <b>8080</b> <span class="tag http">http</span> · Vite <b>5173</b> <span class="tag http">http</span></p>
       <ul>
-        <li><a href="http://localhost:5173/energytracker/">App <small>Vite :5173</small></a></li>
-        <li><a href="http://localhost:8080/swagger-ui.html">Swagger UI <small>:8080</small></a></li>
-        <li><a href="http://localhost:8080/v3/api-docs">OpenAPI JSON <small>:8080</small></a></li>
-        <li><a href="http://localhost:8080/h2-console">H2 console <small>:8080</small></a></li>
+        <li><a target="_blank" rel="noopener" href="http://localhost:5173/energytracker/">App <small>Vite :5173</small></a></li>
+        <li><a target="_blank" rel="noopener" href="http://localhost:8080/swagger-ui.html">Swagger UI <small>:8080</small></a></li>
+        <li><a target="_blank" rel="noopener" href="http://localhost:8080/v3/api-docs">OpenAPI JSON <small>:8080</small></a></li>
+        <li><a target="_blank" rel="noopener" href="http://localhost:8080/h2-console">H2 console <small>:8080</small></a></li>
       </ul>
       <p class="note">H2 JDBC URL: <code>jdbc:h2:file:~/h2db/energytracker</code></p>
     </section>
@@ -64,8 +64,8 @@
       <h3>WordWang</h3>
       <p class="ports">Backend <b>8081</b> <span class="tag http">http</span> · Vite <b>5174</b> <span class="tag http">http</span></p>
       <ul>
-        <li><a href="http://localhost:5174/wordwang/">App <small>Vite :5174</small></a></li>
-        <li><a href="http://localhost:8081/h2-console">H2 console <small>:8081</small></a></li>
+        <li><a target="_blank" rel="noopener" href="http://localhost:5174/wordwang/">App <small>Vite :5174</small></a></li>
+        <li><a target="_blank" rel="noopener" href="http://localhost:8081/h2-console">H2 console <small>:8081</small></a></li>
       </ul>
       <p class="note">H2 JDBC URL: <code>jdbc:h2:file:./data/wordwang;AUTO_SERVER=TRUE</code> (relative to the wordwang folder, so use its absolute path)</p>
     </section>
@@ -74,24 +74,23 @@
       <h3>BP Monitor</h3>
       <p class="ports">Backend <b>8082</b> <span class="tag https">https</span> · Vite <b>5175</b> <span class="tag https">https</span></p>
       <ul>
-        <li><a href="https://localhost:5175/bp-monitor/">App <small>Vite :5175</small></a></li>
-        <li><a href="https://localhost:8082/actuator/health">Health <small>:8082</small></a></li>
-        <li><a href="https://localhost:5175/bp-monitor/swagger-ui.html">Swagger UI <small>Vite :5175</small></a></li>
-        <li><a href="https://localhost:8082/h2-console">H2 console <small>:8082</small></a></li>
+        <li><a target="_blank" rel="noopener" href="https://localhost:5175/bp-monitor/">App <small>Vite :5175</small></a></li>
+        <li><a target="_blank" rel="noopener" href="https://localhost:8082/actuator/health">Health <small>:8082</small></a></li>
+        <li><a target="_blank" rel="noopener" href="https://localhost:5175/bp-monitor/swagger-ui.html">Swagger UI <small>Vite :5175</small></a></li>
+        <li><a target="_blank" rel="noopener" href="https://localhost:8082/h2-console">H2 console <small>:8082</small></a></li>
       </ul>
-      <p class="note">H2 JDBC URL: <code>jdbc:h2:file:./data/bpmonitor</code> (relative to the bp-monitor folder), user <code>sa</code>, no password. The console is started by <code>dev-backend.sh</code> (<code>H2_CONSOLE=true</code>), local only, and shares the app's database file, so use it while the backend is running.</p>
-      <p class="note">Swagger UI is opened through Vite so &ldquo;Try it out&rdquo; shares your login (log in to the app in the same browser first); it is started by <code>dev-backend.sh</code> (<code>SWAGGER=true</code>). GET calls work as you; for POST/PUT/DELETE copy the <code>XSRF-TOKEN</code> cookie into the <code>X-XSRF-TOKEN</code> header.</p>
-      <p class="note">Self-signed certificate: accept the browser warning once per port. Mail goes to Mailpit. Log in with the dev IdP users (<code>alice@carle7.test</code>, password <code>dev-password-1</code>).</p>
+      <p class="note">H2 JDBC URL: <code>jdbc:h2:file:./data/bpmonitor</code> (relative to the bp-monitor folder), user <code>sa</code>, no password.</p>
+      <p class="note">Log in with the dev IdP users (<code>alice@carle7.test</code>, password <code>dev-password-1</code>).</p>
     </section>
 
     <section class="card">
       <h3>Portfolio Tracker</h3>
       <p class="ports">Backend <b>8083</b> <span class="tag https">https</span> · Vite <b>5176</b> <span class="tag https">https</span></p>
       <ul>
-        <li><a href="https://localhost:5176/portfolio-tracker/">App <small>Vite :5176</small></a></li>
-        <li><a href="https://localhost:8083/swagger-ui.html">Swagger UI <small>:8083</small></a></li>
-        <li><a href="https://localhost:8083/v3/api-docs">OpenAPI JSON <small>:8083</small></a></li>
-        <li><a href="https://localhost:8083/actuator/health">Health <small>:8083</small></a></li>
+        <li><a target="_blank" rel="noopener" href="https://localhost:5176/portfolio-tracker/">App <small>Vite :5176</small></a></li>
+        <li><a target="_blank" rel="noopener" href="https://localhost:8083/swagger-ui.html">Swagger UI <small>:8083</small></a></li>
+        <li><a target="_blank" rel="noopener" href="https://localhost:8083/v3/api-docs">OpenAPI JSON <small>:8083</small></a></li>
+        <li><a target="_blank" rel="noopener" href="https://localhost:8083/actuator/health">Health <small>:8083</small></a></li>
       </ul>
       <p class="note">Self-signed certificate: accept the browser warning once per port. Uses PostgreSQL on localhost:5432, so there is no H2 console.</p>
     </section>
@@ -105,9 +104,9 @@
       <h3>Dev IdP (Keycloak)</h3>
       <p class="ports"><b>8180</b> <span class="tag http">http</span> · start with <code>bp-monitor/dev-idp.sh</code></p>
       <ul>
-        <li><a href="http://localhost:8180/admin/">Admin console <small>admin / admin</small></a></li>
-        <li><a href="http://localhost:8180/realms/carle7/account/">Account page <small>realm carle7</small></a></li>
-        <li><a href="http://localhost:8180/realms/carle7/.well-known/openid-configuration">OIDC discovery <small>issuer</small></a></li>
+        <li><a target="_blank" rel="noopener" href="http://localhost:8180/admin/">Admin console <small>admin / admin</small></a></li>
+        <li><a target="_blank" rel="noopener" href="http://localhost:8180/realms/carle7/account/">Account page <small>realm carle7</small></a></li>
+        <li><a target="_blank" rel="noopener" href="http://localhost:8180/realms/carle7/.well-known/openid-configuration">OIDC discovery <small>issuer</small></a></li>
       </ul>
     </section>
 
@@ -115,7 +114,7 @@
       <h3>Mailpit</h3>
       <p class="ports"><b>8025</b> <span class="tag http">http</span> · catches all dev email</p>
       <ul>
-        <li><a href="http://localhost:8025/">Inbox <small>verification, reset, reminders</small></a></li>
+        <li><a target="_blank" rel="noopener" href="http://localhost:8025/">Inbox <small>verification, reset, reminders</small></a></li>
       </ul>
     </section>
 
