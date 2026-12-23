@@ -32,8 +32,25 @@
   }
   h1 {
     font-size: 22px;
-    margin: 0 0 24px;
+    margin: 0 0 8px;
     font-weight: 600;
+  }
+  .intro {
+    margin: 0 0 24px;
+    font-size: 15px;
+    color: var(--text-dim);
+  }
+  footer {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+  }
+  footer a {
+    color: var(--accent);
   }
   .tiles {
     list-style: none;
@@ -111,6 +128,7 @@
 <body>
 <main>
   <h1>carle7.com</h1>
+  <p class="intro">A suite of demo applications, built with help from Claude Code.</p>
   <ul class="tiles">
     <li class="tile">
       <a class="app-link" href="/energytracker/">
@@ -157,6 +175,10 @@
     </li>
   </ul>
   <p class="more"><a href="/tech-overview.html">Technical overview</a> - how these apps are built, hosted and signed in to</p>
+  <footer>
+    <a href="mailto:info@carle7.com">Contact</a>
+    <a href="https://github.com/mattcarle/">GitHub</a>
+  </footer>
 </main>
 </body>
 </html>
