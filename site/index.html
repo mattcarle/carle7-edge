@@ -35,71 +35,128 @@
     margin: 0 0 24px;
     font-weight: 600;
   }
-  ul {
+  .tiles {
     list-style: none;
     margin: 0;
     padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 700px) {
+    main { max-width: 800px; }
+    .tiles { grid-template-columns: 1fr 1fr; }
+  }
+  .tile {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-  }
-  a.app-link {
-    display: block;
-    padding: 14px 16px;
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 12px;
     background: var(--card);
-    color: var(--text);
-    text-decoration: none;
-    font-size: 15px;
+    overflow: hidden;
     transition: border-color 0.15s ease;
   }
-  a.app-link:hover {
+  .tile:hover {
     border-color: var(--accent);
   }
-  .app-link span {
+  .app-link {
     display: block;
-    margin-top: 2px;
+    flex: 1;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .app-link img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-bottom: 1px solid var(--border);
+  }
+  .app-link h2 {
+    font-size: 16px;
+    margin: 12px 16px 0;
+    font-weight: 600;
+  }
+  .app-link p {
+    margin: 2px 16px 0;
     font-size: 13px;
     color: var(--text-dim);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 16px 16px;
+  }
+  .actions a {
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--accent);
+    font-size: 13px;
+    text-decoration: none;
+  }
+  .actions a:hover {
+    border-color: var(--accent);
+  }
+  .more {
+    margin: 24px 0 0;
+    text-align: center;
+    font-size: 13px;
+  }
+  .more a {
+    color: var(--accent);
   }
 </style>
 </head>
 <body>
 <main>
   <h1>carle7.com</h1>
-  <ul>
-    <li>
+  <ul class="tiles">
+    <li class="tile">
       <a class="app-link" href="/energytracker/">
-        Energy Tracker
-        <span>See your energy usage and solar generation all in one place</span>
+        <img src="/img/energytracker.jpg" alt="Energy usage by day, with solar generation charted" width="640" height="400">
+        <h2>Energy Tracker</h2>
+        <p>See your energy usage and solar generation all in one place</p>
       </a>
+      <div class="actions">
+        <a href="/energytracker/">Open</a>
+        <a href="/energytracker/tour/">Take the tour</a>
+      </div>
     </li>
-    <li>
-      <a class="app-link" href="/energytracker/tour/">
-        Energy Tracker tour
-        <span>Screenshots of what the app does, no login needed</span>
-      </a>
-    </li>
-    <li>
+    <li class="tile">
       <a class="app-link" href="/wordwang/">
-        WordWang
-        <span>Eight random letters - find as many words as you can in two minutes</span>
+        <img src="/img/wordwang.jpg" alt="A WordWang round in play, with letter tiles and a timer" width="640" height="400">
+        <h2>WordWang</h2>
+        <p>Eight random letters - find as many words as you can in two minutes</p>
       </a>
+      <div class="actions">
+        <a href="/wordwang/">Play</a>
+      </div>
     </li>
-    <li>
+    <li class="tile">
       <a class="app-link" href="/portfolio-tracker/">
-        Portfolio Tracker
-        <span>Track investment portfolios and monitor performance over time</span>
+        <img src="/img/portfolio-tracker.jpg" alt="Chart of portfolio market value against book value" width="640" height="400">
+        <h2>Portfolio Tracker</h2>
+        <p>Track investment portfolios and monitor performance over time</p>
       </a>
+      <div class="actions">
+        <a href="/portfolio-tracker/">Open</a>
+        <a href="/portfolio-tracker/api/auth/login">Try the demo</a>
+      </div>
     </li>
-    <li>
+    <li class="tile">
       <a class="app-link" href="/bp-monitor/">
-        BP Monitor
-        <span>Record blood pressure readings and get reminders</span>
+        <img src="/img/bp-monitor.jpg" alt="A week of blood pressure readings in a table" width="640" height="400">
+        <h2>BP Monitor</h2>
+        <p>Record blood pressure readings and get reminders</p>
       </a>
+      <div class="actions">
+        <a href="/bp-monitor/">Open</a>
+        <a href="/bp-monitor/api/auth/login">Try the demo</a>
+      </div>
     </li>
   </ul>
+  <p class="more"><a href="/tech-overview.html">Technical overview</a> - how these apps are built, hosted and signed in to</p>
 </main>
 </body>
 </html>
